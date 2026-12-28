@@ -216,7 +216,7 @@ pub fn Cluster(comptime Handler: type) type {
                 .family = posix.AF.INET,
                 .port = std.mem.nativeToBig(u16, config.server_port),
                 .addr = @bitCast(parsed.ip4.bytes),
-                .zero = .{0} ** 8,
+                .zero = @splat(0),
             };
             if (system.bind(fd, @ptrCast(&addr), @sizeOf(posix.sockaddr.in)) != 0) {
                 return error.AddressInUse;

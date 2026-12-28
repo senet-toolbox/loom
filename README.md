@@ -14,7 +14,7 @@ this.
 
 ## Requirements
 
-- Zig 0.16.0
+- Zig 0.17.0
 - Linux (`epoll`) or macOS/BSD (`kqueue`). Windows is not supported.
 
 The readiness backend is chosen at compile time and both are exercised by

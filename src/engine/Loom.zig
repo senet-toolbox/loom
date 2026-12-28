@@ -173,13 +173,13 @@ pub var logger: Logger = undefined;
 pub const fd_t = system.fd_t;
 const builtin = @import("builtin");
 
-pub const unexpected_error_tracing = builtin.zig_backend == .stage2_llvm and builtin.mode == .Debug;
+pub const unexpected_error_tracing = builtin.zig_backend == .stage2_llvm and builtin.mode == .debug;
 
 /// Call this when you made a syscall or something that sets errno
 /// and you get an unexpected error.
 pub fn unexpectedErrno(err: posix.system.E) UnexpectedError {
     if (unexpected_error_tracing) {
-        std.debug.print("unexpected errno: {d}\n", .{@intFromEnum(err)});
+        std.debug.print("unexpected errno: {d}\n", .{@backingInt(err)});
         std.debug.dumpCurrentStackTrace(.{});
     }
     return error.Unexpected;
@@ -538,7 +538,7 @@ pub fn Loom(comptime Handler: type) type {
                 .family = posix.AF.INET,
                 .port = std.mem.nativeToBig(u16, loom.config.server_port),
                 .addr = @bitCast(self_addr.ip4.bytes),
-                .zero = .{0} ** 8,
+                .zero = @splat(0),
             };
 
             // 2. Set REUSEPORT FIRST (MUST BE BEFORE BIND)

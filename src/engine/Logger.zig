@@ -47,7 +47,7 @@ fn log(
     args: anytype,
     opt_src: ?std.builtin.SourceLocation,
 ) !void {
-    std.Io.Threaded.mutexLock(&logger.mutex);
+    std.Io.Threaded.mutexLockUncancelable(&logger.mutex);
     defer std.Io.Threaded.mutexUnlock(&logger.mutex);
     var buf: [1024]u8 = undefined;
     var errstream = std.Io.Writer.fixed(&buf);

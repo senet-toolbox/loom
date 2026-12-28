@@ -29,7 +29,7 @@ pub fn build(b: *std.Build) void {
 
     const run_example = b.addRunArtifact(example);
     run_example.step.dependOn(b.getInstallStep());
-    if (b.args) |args| run_example.addArgs(args);
+    run_example.addPassthruArgs();
 
     const run_example_step = b.step("run-example", "Run the example echo server");
     run_example_step.dependOn(&run_example.step);
@@ -49,7 +49,7 @@ pub fn build(b: *std.Build) void {
 
     const run_cluster = b.addRunArtifact(cluster_example);
     run_cluster.step.dependOn(b.getInstallStep());
-    if (b.args) |args| run_cluster.addArgs(args);
+    run_cluster.addPassthruArgs();
 
     const run_cluster_step = b.step("run-cluster", "Run the multi-worker example server");
     run_cluster_step.dependOn(&run_cluster.step);

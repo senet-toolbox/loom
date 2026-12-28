@@ -491,7 +491,7 @@ pub fn resumeReads(self: *Client) !void {
 }
 
 const Reader = struct {
-    buf: [4096]u8 = [_]u8{0} ** 4096,
+    buf: [4096]u8 = @splat(0),
     pos: usize = 0,
     start: usize = 0,
 
@@ -674,7 +674,7 @@ test "writing to a hung-up peer reports EPIPE instead of killing the process" {
     // Keep writing until the failure surfaces. The first write after a
     // close can still succeed into the socket buffer, so one attempt is
     // not enough to prove anything.
-    const payload = [_]u8{'x'} ** 4096;
+    const payload: [4096]u8 = @splat('x');
     var attempts: usize = 0;
     while (attempts < 1000) : (attempts += 1) {
         _ = posixWrite(fds[0], &payload) catch |err| {

@@ -15,7 +15,7 @@ pub fn BufferedChan(comptime T: type, comptime bufSize: u8) type {
     return struct {
         const Self = @This();
         const bufType = [bufSize]?T;
-        buf: bufType = [_]?T{null} ** bufSize,
+        buf: bufType = @splat(null),
         closed: bool = false,
         mut: std.Thread.Mutex = std.Thread.Mutex{},
         alloc: *std.mem.Allocator = undefined,

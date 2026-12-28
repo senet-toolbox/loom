@@ -308,7 +308,7 @@ fn sendFrameInternal(client: *Client, opcode: Opcode, payload: []const u8, compr
     var i: usize = 0;
 
     // FIN bit + RSV1 (compression) + opcode
-    header[i] = @intFromEnum(opcode); // FIN bit set
+    header[i] = @backingInt(opcode); // FIN bit set
     header[i] = header[0] | 0x80;
 
     if (compressed) {
